@@ -1,0 +1,10 @@
+COLLAB_EDITOR 1
+"Hello Good C++!"
+7
+"[User A] INSERT \"!\" at position 11"
+"[User B] REPLACE 5 character(s) at position 6 with \"C++\""
+"[User A] INSERT \"Amazing \" at position 6  <CONFLICT: latest edit wins>"
+"[User A] UNDO INSERT"
+"[User A] REDO INSERT"
+"[User B] REPLACE 7 character(s) at position 6 with \"Great\"  <CONFLICT: latest edit wins>"
+"[User A] REPLACE 5 character(s) at position 6 with \"Good\"  <CONFLICT: latest edit wins>"

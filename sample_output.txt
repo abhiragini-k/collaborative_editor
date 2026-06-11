@@ -1,0 +1,68 @@
+﻿
+=== TWO-USER TEXT EDITOR SIMULATION ===
+Real document file: shared_document.txt
+Starting document: "Hello World"
+
+[User A] INSERT "!" at position 11
+  Shared document: "Hello World!"
+  Document file: shared_document.txt
+  User A stacks: undo=1, redo=0
+  User B stacks: undo=0, redo=0
+  File updated: shared_document.txt
+
+[User B] REPLACE 5 character(s) at position 6 with "C++"
+  Shared document: "Hello C++!"
+  Document file: shared_document.txt
+  User A stacks: undo=1, redo=0
+  User B stacks: undo=1, redo=0
+  File updated: shared_document.txt
+
+[User A] INSERT "Amazing " at position 6  <CONFLICT: latest edit wins>
+  Shared document: "Hello Amazing C++!"
+  Document file: shared_document.txt
+  User A stacks: undo=2, redo=0
+  User B stacks: undo=1, redo=0
+  File updated: shared_document.txt
+
+[User A] UNDO INSERT
+  Shared document: "Hello C++!"
+  Document file: shared_document.txt
+  User A stacks: undo=1, redo=1
+  User B stacks: undo=1, redo=0
+  File updated: shared_document.txt
+
+[User A] REDO INSERT
+  Shared document: "Hello Amazing C++!"
+  Document file: shared_document.txt
+  User A stacks: undo=2, redo=0
+  User B stacks: undo=1, redo=0
+  File updated: shared_document.txt
+
+--- Conflict demonstration ---
+
+[User B] REPLACE 7 character(s) at position 6 with "Great"  <CONFLICT: latest edit wins>
+  Shared document: "Hello Great C++!"
+  Document file: shared_document.txt
+  User A stacks: undo=2, redo=0
+  User B stacks: undo=2, redo=0
+  File updated: shared_document.txt
+
+[User A] REPLACE 5 character(s) at position 6 with "Good"  <CONFLICT: latest edit wins>
+  Shared document: "Hello Good C++!"
+  Document file: shared_document.txt
+  User A stacks: undo=3, redo=0
+  User B stacks: undo=2, redo=0
+  File updated: shared_document.txt
+
+========== ACTIVITY LOG ==========
+1. [User A] INSERT "!" at position 11
+2. [User B] REPLACE 5 character(s) at position 6 with "C++"
+3. [User A] INSERT "Amazing " at position 6  <CONFLICT: latest edit wins>
+4. [User A] UNDO INSERT
+5. [User A] REDO INSERT
+6. [User B] REPLACE 7 character(s) at position 6 with "Great"  <CONFLICT: latest edit wins>
+7. [User A] REPLACE 5 character(s) at position 6 with "Good"  <CONFLICT: latest edit wins>
+
+Session summary saved to demo_session.txt
+
+Final document: "Hello Good C++!"
